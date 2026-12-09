@@ -244,7 +244,15 @@ class Database extends Config
         ];
 
         if (! empty($sslCa)) {
-            $encrypt['ssl_ca'] = (string) $sslCa;
+            $sslCaPath = (string) $sslCa;
+            if (! is_file($sslCaPath)) {
+                $localCa = ROOTPATH . basename($sslCaPath);
+                if (is_file($localCa)) {
+                    $sslCaPath = $localCa;
+                }
+            }
+
+            $encrypt['ssl_ca'] = $sslCaPath;
         }
 
         $this->default['encrypt'] = $encrypt;
