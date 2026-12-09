@@ -200,5 +200,70 @@ class Database extends Config
         if (ENVIRONMENT === 'testing') {
             $this->defaultGroup = 'tests';
         }
+
+        $this->configureSslFromEnv();
+    }
+
+    /**
+     * Enable TLS/SSL options (required for TiDB Cloud) when configured via env.
+     */
+    private function configureSslFromEnv(): void
+    {
+        if (is_array($this->default['encrypt'])) {
+            return;
+        }
+
+        $sslCa = $this->firstEnvValue([
+            'database.default.ssl_ca',
+            'database_default_ssl_ca',
+            'DB_SSL_CA',
+            'TIDB_CA_PATH',
+        ]);
+
+        $sslEnabled = $this->firstEnvValue([
+            'database.default.ssl',
+            'database_default_ssl',
+            'DB_SSL',
+        ]);
+
+        $useSsl = ! empty($sslCa) || filter_var($sslEnabled, FILTER_VALIDATE_BOOLEAN);
+        if (! $useSsl) {
+            return;
+        }
+
+        $sslVerifyRaw = $this->firstEnvValue([
+            'database.default.ssl_verify',
+            'database_default_ssl_verify',
+            'DB_SSL_VERIFY',
+        ]);
+
+        $encrypt = [
+            'ssl_verify' => $sslVerifyRaw === null
+                ? true
+                : filter_var($sslVerifyRaw, FILTER_VALIDATE_BOOLEAN),
+        ];
+
+        if (! empty($sslCa)) {
+            $encrypt['ssl_ca'] = (string) $sslCa;
+        }
+
+        $this->default['encrypt'] = $encrypt;
+    }
+
+    /**
+     * Return the first non-empty environment value matching one of the given keys.
+     *
+     * @param list<string> $keys
+     */
+    private function firstEnvValue(array $keys): mixed
+    {
+        foreach ($keys as $key) {
+            $value = env($key);
+            if ($value !== null && $value !== '') {
+                return $value;
+            }
+        }
+
+        return null;
     }
 }
