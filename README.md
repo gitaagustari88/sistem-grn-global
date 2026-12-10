@@ -67,3 +67,33 @@ Additionally, make sure that the following extensions are enabled in your PHP:
 - json (enabled by default - don't turn it off)
 - [mysqlnd](http://php.net/manual/en/mysqlnd.install.php) if you plan to use MySQL
 - [libcurl](http://php.net/manual/en/curl.requirements.php) if you plan to use the HTTP\CURLRequest library
+
+## Deployment
+
+The production base URL is `https://sistem-grn-global.vercel.app/`. Set
+`CI_ENVIRONMENT=production` and `app_baseURL` to that URL in the deployment
+environment. Set the TiDB Cloud connection values (`database_default_*`) as
+environment variables; keep the database password out of source control. The
+container image includes the TiDB CA certificate at
+`/etc/ssl/tidb/isrgrootx1.pem`.
+
+The project has no `vercel.json`. Vercel's [Container Runtime](https://vercel.com/docs/functions/runtimes/container)
+can build the root `Dockerfile` (select the Container framework preset if
+Vercel did not detect it), and the default Apache image listens on port 80. A
+PHP-only/static Vercel deployment is not sufficient for this CodeIgniter
+application.
+
+The current app uses file-backed CI sessions in `writable/session` and saves
+GRN attachments under `public/uploads`. Vercel container filesystems are
+read-only except for temporary, per-instance `/tmp` storage; instances can be
+restarted or scaled independently. Therefore the current login sessions and
+uploaded attachments are not reliably persistent on Vercel, even though
+database CRUD can use TiDB Cloud. Do not consider the full application
+production-ready on Vercel until sessions and attachments use durable shared
+storage. To keep the current features and storage implementation unchanged,
+deploy the Dockerfile to a PHP/container host with persistent storage mounted
+for `writable` and `public/uploads`. To keep the exact `*.vercel.app` URL, use
+Vercel as a reverse proxy to that host; otherwise use a custom domain pointed
+directly at the host. The live TiDB connection, credentials, and role-based
+workflows must be verified using the deployment's configured secrets; they
+cannot be confirmed from this source checkout alone.
