@@ -191,18 +191,52 @@ class Database extends Config
     ];
 
     public function __construct()
-    {
-        parent::__construct();
+{
+    parent::__construct();
 
-        // Ensure that we always set the database group to 'tests' if
-        // we are currently running an automated test suite, so that
-        // we don't overwrite live data on accident.
-        if (ENVIRONMENT === 'testing') {
-            $this->defaultGroup = 'tests';
-        }
-
-        $this->configureSslFromEnv();
+    // Ensure that we always set the database group to 'tests' if
+    // we are currently running an automated test suite, so that
+    // we don't overwrite live data on accident.
+    if (ENVIRONMENT === 'testing') {
+        $this->defaultGroup = 'tests';
     }
+
+    $this->applyEnvDatabaseConfig();
+    $this->configureSslFromEnv();
+}
+
+private function applyEnvDatabaseConfig(): void
+{
+    $hostname = $this->firstEnvValue(['DB_HOST', 'database_default_hostname']);
+    if ($hostname !== null) {
+        $this->default['hostname'] = (string) $hostname;
+    }
+
+    $database = $this->firstEnvValue(['DB_DATABASE', 'DB_NAME', 'database_default_database']);
+    if ($database !== null) {
+        $this->default['database'] = (string) $database;
+    }
+
+    $username = $this->firstEnvValue(['DB_USERNAME', 'DB_USER', 'database_default_username']);
+    if ($username !== null) {
+        $this->default['username'] = (string) $username;
+    }
+
+    $password = $this->firstEnvValue(['DB_PASSWORD', 'DB_PASS', 'database_default_password']);
+    if ($password !== null) {
+        $this->default['password'] = (string) $password;
+    }
+
+    $port = $this->firstEnvValue(['DB_PORT', 'database_default_port']);
+    if ($port !== null && is_numeric($port)) {
+        $this->default['port'] = (int) $port;
+    }
+
+    $driver = $this->firstEnvValue(['DB_DRIVER', 'DB_CONNECTION', 'database_default_DBDriver']);
+    if ($driver !== null && strtolower((string) $driver) !== 'mysql') {
+        $this->default['DBDriver'] = (string) $driver;
+    }
+}
 
     /**
      * Enable TLS/SSL options (required for TiDB Cloud) when configured via env.
