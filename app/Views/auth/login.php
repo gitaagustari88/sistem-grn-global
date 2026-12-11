@@ -159,7 +159,7 @@
             </div>
         <?php endif; ?>
 
-        <form action="<?= site_url('login') ?>" method="post">
+        <form action="login" method="post">
             <?= csrf_field() ?>
 
             <div class="mb-3">

@@ -3,6 +3,7 @@
 namespace App\Controllers;
 
 use App\Models\UserModel;
+use CodeIgniter\HTTP\ResponseInterface;
 
 class Auth extends BaseController
 {
@@ -11,8 +12,8 @@ class Auth extends BaseController
         // Jika sudah login, arahkan langsung ke halaman beranda role yang sesuai
         if (session()->get('logged_in')) {
             return session()->get('role') === 'admin'
-                ? redirect()->to('/home')
-                : redirect()->to('/homeacc');
+                ? $this->response->redirect('home')
+                : $this->response->redirect('homeacc');
         }
 
         return view('auth/login');
@@ -29,8 +30,7 @@ class Auth extends BaseController
 
         // Validasi input
         if (empty($username) || empty($password)) {
-            return redirect()->back()
-                ->with('error', 'Username dan password wajib diisi.');
+            return $this->redirectToLogin('Username dan password wajib diisi.');
         }
 
         // Panggil UserModel
@@ -41,14 +41,12 @@ class Auth extends BaseController
 
         // Jika username tidak ditemukan
         if (!$user) {
-            return redirect()->back()
-                ->with('error', 'Username atau password salah.');
+            return $this->redirectToLogin('Username atau password salah.');
         }
 
         // Verifikasi password
         if (!$userModel->verifyPassword($password, $user['password'])) {
-            return redirect()->back()
-                ->with('error', 'Username atau password salah.');
+            return $this->redirectToLogin('Username atau password salah.');
         }
 
         // Simpan data user ke session
@@ -64,25 +62,31 @@ class Auth extends BaseController
 
         // Arahkan berdasarkan role
         if ($user['role'] === 'admin') {
-            return redirect()->to('/home');
+            return $this->response->redirect('home');
         }
 
         if ($user['role'] === 'accounting') {
-            return redirect()->to('/homeacc');
+            return $this->response->redirect('homeacc');
         }
 
-                // Jika role tidak dikenali
-                $session->destroy();
+        // Jika role tidak dikenali
+        $session->destroy();
 
-                return redirect()->back()
-                    ->with('error', 'Role pengguna tidak dikenali.');
-            }
+        return $this->redirectToLogin('Role pengguna tidak dikenali.');
+    }
 
-            // Logout
-            public function logout()
-            {
-                session()->destroy();
+    private function redirectToLogin(string $message): ResponseInterface
+    {
+        session()->setFlashdata('error', $message);
 
-                return redirect()->to('/login');
-            }
+        return $this->response->redirect('login');
+    }
+
+    // Logout
+    public function logout()
+    {
+        session()->destroy();
+
+        return $this->response->redirect('login');
+    }
 }
