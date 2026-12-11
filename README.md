@@ -95,4 +95,5 @@ Dockerfile to a PHP/container host with persistent storage mounted for
 Vercel as a reverse proxy to that host; otherwise use a custom domain pointed
 directly at the host. The live TiDB connection, credentials, and role-based
 workflows must be verified using the deployment's configured secrets; they
-cannot be confirmed from this source checkout alone.
+cannot be confirmed from this source checkout alone. Critical and error-level
+CodeIgniter logs are also sent to the Vercel runtime logs.

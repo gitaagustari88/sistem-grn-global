@@ -3,6 +3,7 @@
 namespace Config;
 
 use CodeIgniter\Config\BaseConfig;
+use CodeIgniter\Log\Handlers\ErrorlogHandler;
 use CodeIgniter\Log\Handlers\FileHandler;
 use CodeIgniter\Log\Handlers\HandlerInterface;
 
@@ -148,4 +149,16 @@ class Logger extends BaseConfig
         //     'messageType' => 0,
         // ],
     ];
+
+    public function __construct()
+    {
+        parent::__construct();
+
+        if (getenv('VERCEL') === '1' || getenv('VERCEL_ENV') !== false) {
+            $this->handlers[ErrorlogHandler::class] = [
+                'handles' => ['critical', 'alert', 'emergency', 'error'],
+                'messageType' => ErrorlogHandler::TYPE_SAPI,
+            ];
+        }
+    }
 }
