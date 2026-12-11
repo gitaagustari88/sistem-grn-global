@@ -101,6 +101,15 @@ class Session extends BaseConfig
      */
     public ?string $DBGroup = null;
 
+    public function __construct()
+    {
+        parent::__construct();
+
+        if (getenv('VERCEL') === '1' || getenv('VERCEL_ENV') !== false) {
+            $this->savePath = rtrim(sys_get_temp_dir(), '/\\') . DIRECTORY_SEPARATOR . 'ci_sessions';
+        }
+    }
+
     /**
      * --------------------------------------------------------------------------
      * Lock Retry Interval (microseconds)

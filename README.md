@@ -83,16 +83,15 @@ Vercel did not detect it), and the default Apache image listens on port 80. A
 PHP-only/static Vercel deployment is not sufficient for this CodeIgniter
 application.
 
-The current app uses file-backed CI sessions in `writable/session` and saves
-GRN attachments under `public/uploads`. Vercel container filesystems are
-read-only except for temporary, per-instance `/tmp` storage; instances can be
-restarted or scaled independently. Therefore the current login sessions and
-uploaded attachments are not reliably persistent on Vercel, even though
-database CRUD can use TiDB Cloud. Do not consider the full application
-production-ready on Vercel until sessions and attachments use durable shared
-storage. To keep the current features and storage implementation unchanged,
-deploy the Dockerfile to a PHP/container host with persistent storage mounted
-for `writable` and `public/uploads`. To keep the exact `*.vercel.app` URL, use
+The app uses file-backed CI sessions and saves GRN attachments under
+`public/uploads`. On Vercel, sessions are stored under `/tmp/ci_sessions` to
+avoid writing to the read-only application filesystem. This temporary storage
+is per-instance and can be cleared on restart, so it does not provide durable
+or shared sessions; uploaded attachments under `public/uploads` are also not
+persistent. Use shared durable storage for sessions and attachments before
+relying on these features across Vercel instances. Alternatively, deploy the
+Dockerfile to a PHP/container host with persistent storage mounted for
+`writable` and `public/uploads`. To keep the exact `*.vercel.app` URL, use
 Vercel as a reverse proxy to that host; otherwise use a custom domain pointed
 directly at the host. The live TiDB connection, credentials, and role-based
 workflows must be verified using the deployment's configured secrets; they
