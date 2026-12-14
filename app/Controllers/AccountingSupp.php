@@ -79,11 +79,11 @@ class AccountingSupp extends BaseController
         if ($result) {
             $totalAssigned = count(array_unique(array_filter(array_map('intval', $supplierIds))));
             return redirect()->to('/accounting-supp')
-                ->with('success', 'Berhasil memperbarui supplier ' . esc($user['name']) . ' (' . $totalAssigned . ' supplier dipilih).');
+                ->with('success', 'Berhasil memperbarui Supplier ' . esc($user['name']) . '.');
         }
 
         return redirect()->back()
-            ->with('error', 'Gagal menyimpan pengaturan supplier.');
+            ->with('error', 'Gagal menyimpan pengaturan Supplier.');
     }
 
     /**

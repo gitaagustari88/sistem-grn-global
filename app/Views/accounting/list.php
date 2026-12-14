@@ -50,9 +50,6 @@
                     </div>
 
                     <div class="modal-body">
-                        <p class="small text-muted mb-3">
-                            Total <?= count($assignedSuppliers) ?> supplier yang menjadi tanggung jawab Anda.
-                        </p>
 
                         <div class="list-group">
                             <?php foreach ($assignedSuppliers as $index => $supplier): ?>
@@ -148,7 +145,7 @@
                             type="text"
                             name="keyword"
                             class="form-control"
-                            placeholder="Ketik kata kunci pencarian..."
+                            placeholder="Ketik kata kunci"
                             value="<?= esc($keyword ?? '') ?>"
                         >
                     </div>
@@ -532,7 +529,7 @@
                             id="alasan_penolakan"
                             name="alasan"
                             rows="4"
-                            placeholder="Tuliskan alasan penolakan secara jelas agar dapat diperbaiki oleh Admin..."
+                            placeholder="Masukkan alasan penolakan."
                             required
                         ></textarea>
                     </div>

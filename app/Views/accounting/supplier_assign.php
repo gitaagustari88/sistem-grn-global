@@ -128,7 +128,7 @@
                 type="text"
                 id="searchAccInput"
                 class="form-control border-start-0"
-                placeholder="Cari accounting atau supplier..."
+                placeholder="Cari Accounting atau Supplier"
             >
         </div>
     </div>
@@ -248,7 +248,7 @@ foreach ($userAssignments as $assignments) {
                                 <h5 class="modal-title mb-0">
                                     Pengaturan Supplier <?= esc($acc['name']) ?>
                                 </h5>
-                                <div class="text-secondary small mt-1">Centang supplier yang menjadi tanggung jawab akun ini.</div>
+                                <div class="text-secondary small mt-1">Centang Supplier untuk memilih.</div>
                             </div>
                             <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                         </div>
@@ -263,7 +263,7 @@ foreach ($userAssignments as $assignments) {
                                             type="text"
                                             class="form-control filter-supp-input"
                                             data-target="#suppList<?= $acc['id'] ?>"
-                                            placeholder="Cari nama supplier..."
+                                            placeholder="Cari supplier"
                                         >
                                     </div>
                                 </div>

@@ -48,14 +48,11 @@
                             id="nama_supp"
                             name="nama_supp"
                             class="form-control"
-                            placeholder="Contoh: PT. Mitra Nuansa Abadi"
+                            placeholder="Masukkan nama Supplier"
                             value="<?= esc(old('nama_supp')) ?>"
                             required
                             autofocus
                         >
-                        <div class="form-text mt-1">
-                            Masukkan nama resmi supplier atau vendor.
-                        </div>
                     </div>
 
                     <div class="d-grid mt-4">
@@ -73,7 +70,7 @@
         <div class="card">
             <div class="card-header d-flex flex-wrap align-items-center justify-content-between gap-2">
                 <div class="d-flex align-items-center gap-2">
-                    <span>Daftar Supplier Terdaftar</span>
+                    <span>Daftar Supplier</span>
                     <span class="badge bg-secondary-subtle text-secondary rounded-pill">
                         <?= count($suppliers ?? []) ?> Data
                     </span>
@@ -86,7 +83,7 @@
                             type="text"
                             name="keyword"
                             class="form-control"
-                            placeholder="Cari nama supplier..."
+                            placeholder="Cari Supplier"
                             value="<?= esc($keyword ?? '') ?>"
                         >
                         <button class="btn btn-outline-secondary" type="submit">

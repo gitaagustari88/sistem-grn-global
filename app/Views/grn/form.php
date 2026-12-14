@@ -115,7 +115,7 @@
                                 class="form-control border-start-0"
                                 id="supplierInput"
                                 name="nama_supplier"
-                                placeholder="Contoh: Global Ba.."
+                                placeholder="Masukkan nama Supplier"
                                 value="<?= esc(old('nama_supplier', $editData['nama_supplier'] ?? '')) ?>"
                                 autocomplete="off"
                                 required
@@ -176,7 +176,7 @@
                             type="text"
                             class="form-control"
                             name="no_surat"
-                            placeholder="Contoh: JL-2610-3261"
+                            placeholder="Masukkan nomor Surat Jalan"
                             value="<?= esc(old('no_surat', $editData['no_surat'] ?? '')) ?>"
                             required
                         >

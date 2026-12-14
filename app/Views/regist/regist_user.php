@@ -58,7 +58,7 @@
                         id="reg_name"
                         name="name"
                         class="form-control"
-                        placeholder="Contoh: Budi Santoso"
+                        placeholder="Masukkan nama Accounting"
                         value="<?= esc(old('name')) ?>"
                         required
                         autocomplete="off"
@@ -75,7 +75,7 @@
                         id="reg_username"
                         name="username"
                         class="form-control"
-                        placeholder="Contoh: budi_acc"
+                        placeholder="Contoh: Masukkan username"
                         value="<?= esc(old('username')) ?>"
                         required
                         autocomplete="off"
@@ -138,7 +138,7 @@
                 type="text"
                 id="tableSearchInput"
                 class="form-control border-start-0"
-                placeholder="Cari nama atau username..."
+                placeholder="Cari Accounting"
             >
         </div>
     </div>

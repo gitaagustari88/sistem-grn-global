@@ -80,7 +80,7 @@
                             type="text"
                             name="keyword"
                             class="form-control"
-                            placeholder="Ketik kata kunci pencarian..."
+                            placeholder="Ketik kata kunci"
                             value="<?= esc($keyword ?? '') ?>"
                         >
                     </div>
